@@ -62,6 +62,34 @@
     el('home-blog').innerHTML = SITE.liveBlog.map(function (e) {
       return '<div class="entry"><div class="when">' + esc(e.when) + (e.tags ? ' · <b>' + esc(e.tags) + '</b>' : '') + '</div><div class="body"><strong>' + esc(e.headline) + '</strong> ' + esc(e.text) + '</div></div>';
     }).join('');
+    // Sport tiles on the home page: counts, a peek at the pieces, cover thumbnails
+    var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+    var fbXI = FOOTBALL.startingXI, ckXI = CRICKET.fieldingXI.slice().sort(function (a, b) { return a.number - b.number; });
+    var ckFirst = ckXI.filter(function (p) { return p.number === CRICKET.opensWith; }).concat(ckXI.filter(function (p) { return p.number !== CRICKET.opensWith; }));
+    var fbReelCount = FOOTBALL.reels.length + fbXI.filter(function (p) { return p.format === 'Reel'; }).length;
+    var ckReels = ckXI.filter(function (p) { return p.reel; }).length;
+    var f1Reels = F1.grid.filter(function (p) { return p.format === 'Reel'; }).length;
+    var otReels = OTHER.pieces.filter(function (p) { return p.format === 'Reel'; }).length;
+    var TILES = {
+      football: { count: plural(fbXI.length, 'piece') + ' · ' + plural(FOOTBALL.substitutes.length, 'substitute') + ' · ' + plural(fbReelCount, 'Reel'), items: fbXI, total: fbXI.length + FOOTBALL.substitutes.length + FOOTBALL.reels.length,
+        thumbs: fbXI.map(function (p) { return p.cover; }).concat(FOOTBALL.reels.map(function (r) { return r.cover; })), go: 'See all ' + (fbXI.length + FOOTBALL.substitutes.length + FOOTBALL.reels.length) + ' pieces' },
+      cricket: { count: plural(ckXI.length - ckReels, 'article') + ' & video · ' + plural(ckReels, 'Reel'), items: ckFirst, total: ckXI.length,
+        thumbs: ckXI.filter(function (p) { return p.reel; }).map(function (p) { return p.cover; }), go: 'See all ' + ckXI.length + ' pieces' },
+      f1: { count: plural(F1.grid.length - f1Reels, 'article') + ' · ' + plural(f1Reels, 'Reel'), items: F1.grid, total: F1.grid.length,
+        thumbs: F1.grid.map(function (p) { return p.cover; }), go: 'See all ' + F1.grid.length + ' pieces' },
+      other: { count: plural(OTHER.pieces.length - otReels, 'article') + ' & video · ' + plural(otReels, 'Reel'), items: OTHER.pieces, total: OTHER.pieces.length,
+        thumbs: OTHER.pieces.filter(function (p) { return !p.wideCover; }).map(function (p) { return p.cover; }), go: 'See all ' + OTHER.pieces.length + ' pieces' }
+    };
+    Object.keys(TILES).forEach(function (k) {
+      var T = TILES[k];
+      var q = function (attr) { return document.querySelector('[data-' + attr + '="' + k + '"]'); };
+      if (q('count')) q('count').textContent = T.count;
+      if (q('peek')) q('peek').innerHTML = T.items.slice(0, 3).map(function (p) {
+        return '<li><span>' + esc(p.title) + '</span><span>' + esc(p.outlet) + '</span></li>';
+      }).join('') + (T.total > 3 ? '<li class="more">+ ' + (T.total - 3) + ' more inside</li>' : '');
+      if (q('thumbs')) q('thumbs').innerHTML = T.thumbs.filter(Boolean).slice(0, 4).map(function (c) { return '<img src="' + esc(c) + '" alt="" loading="lazy">'; }).join('');
+      if (q('go')) q('go').textContent = T.go + ' →';
+    });
     el('home-availability').textContent = SITE.availability;
     var cv = SITE.cvFile
       ? '<a class="contact-card dark" href="' + esc(SITE.cvFile) + '" target="_blank" rel="noopener"><div class="k">CV</div><div class="v">Download PDF ↓</div></a>'
