@@ -58,10 +58,11 @@ const SITE = {
   liveBlog: [
     { when: 'Aug 2024', tags: 'F1', headline: 'GPFans work placement.', text: '23 F1 articles in one week, reaching 330k+ views.' },
     { when: 'May 2024', tags: 'Football', headline: 'Liverpool Echo placement.', text: 'Transfer stories on Everton and Liverpool for a regional daily.' },
+    { when: 'Sep 2023 – Sep 2024', tags: '', headline: 'MA Sports Journalism, LJMU · NCTJ Gold Standard.', text: 'Trained across print, broadcast and digital.' },
     { when: '2023–2024', tags: 'Football · Cricket · Rugby league', headline: 'Mersey Sport Live.', text: 'Match reports, interviews, audio and video packages, including the Liverpool Senior Cup final covered three ways.' },
     { when: 'Nov–Dec 2022 · Goal', tags: 'Football · Cricket', headline: 'Two World Cups for Outlook India.', text: 'Freelance coverage of the FIFA World Cup and the T20 World Cup.' },
     { when: '2020–2023', tags: 'Football', headline: 'Prince Rupert\'s Tower: 30k → 200k+.', text: 'As website and social editor, wrote 1,500+ articles and grew the Everton site\'s monthly readership six-fold.' },
-    { when: 'Kick-off', tags: '', headline: 'MA Sports Journalism, LJMU · NCTJ Gold Standard.', text: 'Trained across print, broadcast and digital.' },
+    { when: 'Jul 2018 · Kick-off', tags: 'Football', headline: 'First byline.', text: 'A long-form tribute to Andres Iniesta for The Football Faithful.' },
   ],
 };
 
