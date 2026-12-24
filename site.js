@@ -55,7 +55,7 @@
     el('home-intro').textContent = SITE.intro;
     var L = SITE.latest;
     el('home-latest').setAttribute('href', L.link);
-    el('home-latest').innerHTML = '<span class="live-pill">Latest</span><div class="meta">' + esc(L.kicker) + '</div><div class="title">' + esc(L.title) + '</div><div class="sum">' + esc(L.summary) + '</div><div style="font-weight:700;font-size:14px">' + esc(L.linkLabel) + ' →</div>';
+    el('home-latest').innerHTML = '<span class="live-pill">Latest</span><span class="t">' + esc(L.title) + '<span class="m">' + esc(L.kicker) + '</span></span><span class="go">Read →</span>';
     el('home-stats').innerHTML = SITE.stats.map(function (s) {
       return '<div><div class="stat-num">' + esc(s.number) + '</div><div class="stat-label">' + esc(s.label) + '</div></div>';
     }).join('');
