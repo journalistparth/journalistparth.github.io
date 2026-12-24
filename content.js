@@ -26,7 +26,7 @@
 const SITE = {
   name: 'Parth Jhaveri',
   role: 'Sports journalist · NCTJ Gold Standard',
-  intro: 'Football first, with cricket, Formula 1 and more. Reported fast, written sharp, cut for social.',
+  intro: 'Multi-sport journalist covering football, cricket, Formula 1 and more. Reported fast, written sharp, cut for social.',
   email: 'parthjhaveri10@hotmail.com',
   linkedin: 'https://www.linkedin.com/in/parthjhaverijournalism/',
   instagram: 'https://www.instagram.com/jhaveri_parth/',
@@ -40,7 +40,7 @@ const SITE = {
 
   // The three big numbers on the home page
   stats: [
-    { number: '30k → 200k+', label: 'monthly readers: grew Everton site Prince Rupert\'s Tower' },
+    { number: '30k → 200k+', label: 'monthly readers: played a major role in growing Everton site Prince Rupert\'s Tower' },
     { number: '330k+', label: 'views on reactive F1 content during a GPFans placement' },
     { number: '2 World Cups', label: 'football and cricket, 2022: freelance for Outlook India' },
   ],
@@ -61,7 +61,7 @@ const SITE = {
     { when: 'Sep 2023 – Sep 2024', tags: '', headline: 'MA Sports Journalism, LJMU · NCTJ Gold Standard.', text: 'Trained across print, broadcast and digital.' },
     { when: '2023–2024', tags: 'Football · Cricket · Rugby league', headline: 'Mersey Sport Live.', text: 'Match reports, interviews, audio and video packages, including the Liverpool Senior Cup final covered three ways.' },
     { when: 'Nov–Dec 2022 · Goal', tags: 'Football · Cricket', headline: 'Two World Cups for Outlook India.', text: 'Freelance coverage of the FIFA World Cup and the T20 World Cup.' },
-    { when: '2020–2023', tags: 'Football', headline: 'Prince Rupert\'s Tower: 30k → 200k+.', text: 'As website and social editor, wrote 1,500+ articles and grew the Everton site\'s monthly readership six-fold.' },
+    { when: '2020–2023', tags: 'Football', headline: 'Prince Rupert\'s Tower: 30k → 200k+.', text: 'As website and social editor, wrote 1,500+ articles and played a major role in growing the Everton site\'s monthly readership six-fold.' },
     { when: 'Jul 2018 · Kick-off', tags: 'Football', headline: 'First byline.', text: 'A long-form tribute to Andres Iniesta for The Football Faithful.' },
   ],
 };
@@ -132,7 +132,7 @@ const FOOTBALL = {
 
     { number: 1, position: 'GK', outlet: 'Prince Rupert\'s Tower', date: 'Jun 2020 – Sep 2023', format: 'Archive',
       title: 'Everton news, transfers and matchday coverage: 1,500+ articles',
-      summary: 'The foundation: as website and social editor, wrote 1,500+ and edited 200+ Everton articles, growing monthly readership from 30k to 200k+.',
+      summary: 'The foundation: as website and social editor, wrote 1,500+ and edited 200+ Everton articles, playing a major role in growing monthly readership from 30k to 200k+.',
       links: [{ label: 'See the archive', url: 'https://princerupertstower.com/author/pjhaveri/' }], cover: '' },
   ],
 
